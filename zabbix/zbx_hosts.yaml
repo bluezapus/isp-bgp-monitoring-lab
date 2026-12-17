@@ -1,0 +1,99 @@
+zabbix_export:
+  version: '7.0'
+  host_groups:
+    - uuid: e8c84cbafbf6499894d57ac9e1857b4e
+      name: 'ISP BGP'
+    - uuid: 6f6799aa69e844b4b3918f779f2abf08
+      name: 'Zabbix servers'
+  hosts:
+    - host: PC1
+      name: PC1
+      templates:
+        - name: 'ICMP Ping'
+      groups:
+        - name: 'ISP BGP'
+      interfaces:
+        - ip: 192.168.10.10
+          interface_ref: if1
+      inventory_mode: DISABLED
+    - host: PC2
+      name: PC2
+      templates:
+        - name: 'ICMP Ping'
+      groups:
+        - name: 'ISP BGP'
+      interfaces:
+        - ip: 192.168.20.20
+          interface_ref: if1
+      inventory_mode: DISABLED
+    - host: R1
+      name: R1
+      templates:
+        - name: 'Vyatta Virtual Router by SNMP'
+      groups:
+        - name: 'ISP BGP'
+      interfaces:
+        - type: SNMP
+          ip: 192.168.100.1
+          port: '161'
+          details:
+            community: public
+          interface_ref: if1
+      inventory_mode: DISABLED
+    - host: R2
+      name: R2
+      templates:
+        - name: 'Mikrotik by SNMP'
+      groups:
+        - name: 'ISP BGP'
+      interfaces:
+        - type: SNMP
+          ip: 192.168.100.2
+          port: '161'
+          details:
+            community: public
+          interface_ref: if1
+      inventory_mode: DISABLED
+    - host: R3
+      name: R3
+      templates:
+        - name: 'Mikrotik by SNMP'
+      groups:
+        - name: 'ISP BGP'
+      interfaces:
+        - type: SNMP
+          ip: 192.168.100.3
+          port: '161'
+          details:
+            community: public
+          interface_ref: if1
+      inventory_mode: DISABLED
+    - host: SW-MGMT
+      name: SW-MGMT
+      templates:
+        - name: 'Cisco IOS by SNMP'
+      groups:
+        - name: 'ISP BGP'
+      interfaces:
+        - type: SNMP
+          ip: 192.168.100.254
+          port: '161'
+          details:
+            community: public
+          interface_ref: if1
+      inventory_mode: DISABLED
+    - host: 'Zabbix server'
+      name: 'Zabbix server'
+      templates:
+        - name: 'Linux by Zabbix agent'
+        - name: 'Zabbix server health'
+      groups:
+        - name: 'Zabbix servers'
+      interfaces:
+        - interface_ref: if1
+      inventory:
+        name: debian
+        os: 'Linux version 6.12.121+deb13-amd64 (debian-kernel@lists.debian.org) (x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld ('
+        location_lat: '56.97612'
+        location_lon: '24.16553'
+      inventory_mode: AUTOMATIC

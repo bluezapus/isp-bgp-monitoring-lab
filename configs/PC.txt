@@ -1,0 +1,25 @@
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.20.20/24
+GATEWAY     : 192.168.20.1
+DNS         :
+MAC         : 00:50:79:66:68:00
+LPORT       : 20038
+RHOST:PORT  : 127.0.0.1:20039
+MTU         : 1500
+
+PC1>
+
+show ip
+
+NAME        : PC2[1]
+IP/MASK     : 192.168.10.10/24
+GATEWAY     : 192.168.10.1
+DNS         :
+MAC         : 00:50:79:66:68:01
+LPORT       : 20059
+RHOST:PORT  : 127.0.0.1:20060
+MTU         : 1500
+
+PC2>

@@ -1,0 +1,60 @@
+
+vyos@R1:~$ show configuration commands | no-more
+set interfaces ethernet eth0 address '192.168.100.1/24'
+set interfaces ethernet eth0 description 'MGMT'
+set interfaces ethernet eth0 hw-id '0c:77:be:94:00:00'
+set interfaces ethernet eth0 offload gro
+set interfaces ethernet eth0 offload gso
+set interfaces ethernet eth0 offload sg
+set interfaces ethernet eth0 offload tso
+set interfaces ethernet eth1 address '10.0.12.1/30'
+set interfaces ethernet eth1 description 'to-R2'
+set interfaces ethernet eth1 hw-id '0c:77:be:94:00:01'
+set interfaces ethernet eth1 offload gro
+set interfaces ethernet eth1 offload gso
+set interfaces ethernet eth1 offload sg
+set interfaces ethernet eth1 offload tso
+set interfaces ethernet eth2 address '10.0.13.1/30'
+set interfaces ethernet eth2 description 'to-R3'
+set interfaces ethernet eth2 hw-id '0c:77:be:94:00:02'
+set interfaces ethernet eth2 offload gro
+set interfaces ethernet eth2 offload gso
+set interfaces ethernet eth2 offload sg
+set interfaces ethernet eth2 offload tso
+set interfaces ethernet eth3 hw-id '0c:77:be:94:00:03'
+set interfaces ethernet eth3 offload gro
+set interfaces ethernet eth3 offload gso
+set interfaces ethernet eth3 offload sg
+set interfaces ethernet eth3 offload tso
+set interfaces loopback lo address '1.1.1.1/32'
+set protocols bgp address-family ipv4-unicast network 1.1.1.1/32
+set protocols bgp neighbor 10.0.12.2 address-family ipv4-unicast
+set protocols bgp neighbor 10.0.12.2 description 'R2'
+set protocols bgp neighbor 10.0.12.2 remote-as '65002'
+set protocols bgp neighbor 10.0.13.2 address-family ipv4-unicast
+set protocols bgp neighbor 10.0.13.2 description 'R3'
+set protocols bgp neighbor 10.0.13.2 remote-as '65002'
+set protocols bgp parameters router-id '1.1.1.1'
+set protocols bgp system-as '65001'
+set service ntp allow-client address '127.0.0.0/8'
+set service ntp allow-client address '169.254.0.0/16'
+set service ntp allow-client address '10.0.0.0/8'
+set service ntp allow-client address '172.16.0.0/12'
+set service ntp allow-client address '192.168.0.0/16'
+set service ntp allow-client address '::1/128'
+set service ntp allow-client address 'fe80::/10'
+set service ntp allow-client address 'fc00::/7'
+set service ntp server time1.vyos.net
+set service ntp server time2.vyos.net
+set service ntp server time3.vyos.net
+set service snmp community public authorization 'ro'
+set system config-management commit-revisions '100'
+set system console device ttyS0 speed '115200'
+set system frr snmp bgpd
+set system host-name 'R1'
+set system login user vyos authentication encrypted-password '$6$rounds=656000$ZldmjBgf3iW7PUVk$kQX3Gpo4iXs3p9/99qRvobmSgZRLZhr6qCjwTmPZYouz1Mw7uK8vnuuhAmQUPnT7hjSiM/bPk3.wA6wXExbMw0'
+set system login user vyos authentication plaintext-password ''
+set system option reboot-on-upgrade-failure '5'
+set system syslog local facility all level 'info'
+set system syslog local facility local7 level 'debug'
+vyos@R1:~$

@@ -1,0 +1,20 @@
+root@debian:/home/server# cat /etc/network/interfaces
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+source /etc/network/interfaces.d/*
+
+# The loopback network interface
+auto lo
+iface lo inet loopback
+
+auto enp0s3
+iface enp0s3 inet dhcp
+
+auto enp0s8
+iface enp0s8 inet static
+address 192.168.100.10
+netmask 255.255.255.0
+post-up ip route add 192.168.10.0/24 via 192.168.100.2
+post-up ip route add 192.168.20.0/24 via 192.168.100.3
+root@debian:/home/server#
